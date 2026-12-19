@@ -11,6 +11,10 @@ The EEL-code.gms file was produced using GAMS v24.1.3 and should work with later
 - An `output` subfolder in the same directory, created before running (GAMS will not create it automatically)
 - `output_SI_Lag` and `output_SI_Migration` subfolders, created before running, only needed for the sensitivity analyses described below
 
+## Figure data
+
+- `Figure2_synergy_RoW.csv` contains the values plotted in figure 2 of the main text. Each row is one combination of interventions and one outcome, with the percentage difference from the standalone intervention in year 1 and year 10. This file is not needed to run the model.
+
 ## Running a scenario
 
 Scenarios are chosen with command-line flags passed to GAMS when launching the run, rather than by editing the code. The base command is
@@ -26,7 +30,7 @@ Each flag is either 0 (off) or 1 (on).
 - `RoWtrade` chooses the trade regime for fish. Set to 1 for the Rest-of-World (RoW) trade scenario, the paper's preferred specification. Set to 0 for the Local trade scenario. If this flag is omitted, GAMS defaults to 0 (Local trade), so RoWtrade=1 must be passed explicitly to reproduce the RoW results reported in the main text.
 - `MDAshock`, `FMPshock`, and `TFPshock` turn the mass drug administration, fishery management, and total factor productivity interventions on or off. Any combination can be active at once, which is how the paper's concurrent-policy results are produced.
 
-To run a different scenario, change the value of any flag to 0 or 1 and rerun the command. For example, the seven single-domain and concurrent RoW policy combinations reported in Table 1 are produced by
+To run a different scenario, change the value of any flag to 0 or 1 and rerun the command. For example, the seven single-domain and concurrent RoW policy combinations, reported in Table 1 (single-domain) and SI Table S1 and figure 2 (all seven), are produced by
 
 ```bash
 gams EEL-code.gms --RoWtrade=1 --MDAshock=1 --FMPshock=0 --TFPshock=0
